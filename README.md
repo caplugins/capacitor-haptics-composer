@@ -132,3 +132,13 @@ await HapticsComposer.stop();
 - [`setConfig(...)`](#setconfig)
 
 ---
+
+## Releasing and Publishing
+
+This project includes an automated GitHub Action for publishing to NPM.
+
+Once your changes are merged to the `main` branch, simply create and publish a new **GitHub Release** (e.g., `v1.0.1`).
+
+The associated GitHub Action (`.github/workflows/npm-publish.yml`) will automatically catch the release event, build the project, and publish the new version to the NPM registry.
+
+**Note**: Ensure that the `NPM_TOKEN` secret is correctly set in your GitHub Repository settings (Settings > Secrets and variables > Actions), and that the `package.json` version has been explicitly bumped before creating the release.
