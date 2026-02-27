@@ -82,7 +82,38 @@ await HapticsComposer.playComposition({
 });
 ```
 
-### 3. Immediate Halt
+### 3. Builder Pattern (Recommended DX)
+
+For a cleaner, fluent developer experience avoiding manual math and arrays, use `HapticsBuilder`:
+
+```typescript
+import { HapticsBuilder } from '@caplugins/capacitor-haptics-composer';
+
+const customVibration = new HapticsBuilder()
+  .addTransient({ amplitude: 1.0, sharpness: 1.0 }) // Initial click
+  .addDelay(50) // Wait 50 milliseconds
+  .addContinuous({ amplitude: 0.8, sharpness: 0.5, durationMs: 400 }); // Slow ramp
+
+// Execute natively
+await customVibration.play();
+```
+
+You can even run overlapping asynchronous patterns exactly simultaneously:
+
+```typescript
+const bassDrive = new HapticsBuilder().addContinuous({
+  durationMs: 300,
+  amplitude: 1.0,
+});
+const rapidMelody = new HapticsBuilder()
+  .addTransient()
+  .addDelay(50)
+  .addTransient();
+
+HapticsBuilder.startTogether([bassDrive, rapidMelody]).play();
+```
+
+### 4. Immediate Halt
 
 Cancel any currently playing continuous events. Critical for when a user interrupts a UI action mid-vibration.
 

@@ -2,6 +2,7 @@
   "name": "@caplugins/capacitor-haptics-composer",
   "version": "1.0.0",
   "description": "Advanced haptics composer plugin for Capacitor",
+  "type": "module",
   "main": "dist/plugin.cjs",
   "module": "dist/esm/index.js",
   "types": "dist/esm/index.d.ts",
