@@ -1,0 +1,103 @@
+# @caplugins/capacitor-haptics-composer
+
+An advanced haptics composer plugin for Capacitor, enabling intricate and custom haptic waveform playback utilizing modern native haptic APIs (Core Haptics on iOS, VibrationEffect on Android).
+
+## Features
+
+- Translate mathematically defined continuous and transient haptic waveforms to the native device layer.
+- Granular control over continuous events, specifically vibration intensity (`amplitude`) and frequency/crispness (`sharpness`).
+- Support for complex pattern composition natively mapped directly on iOS and Android.
+- Graceful fallbacks for older devices that lack advanced Haptic Engine support.
+
+## Installation
+
+```bash
+npm install @caplugins/capacitor-haptics-composer
+npx cap sync
+```
+
+## Setup & Fallback Configuration
+
+By default, the plugin will attempt to play a standard duration-based vibration (`fallback`) if a complex pattern is requested on a device that doesn't natively support advanced engine configurations (e.g. Android < API 30, or iOS devices without Core Haptics). You can suppress this by setting the config strategy:
+
+```typescript
+import { HapticsComposer } from '@caplugins/capacitor-haptics-composer';
+
+// Optionally fail silently rather than falling back to generic vibrations
+await HapticsComposer.setConfig({ fallbackStrategy: 'ignore' });
+```
+
+## Usage
+
+### 1. Compositing a Custom Pattern
+
+Use `playPattern()` to define exact, complex tactical sensations like ramps, throbs, or pulses.
+
+```typescript
+import {
+  HapticsComposer,
+  HapticEventType,
+} from '@caplugins/capacitor-haptics-composer';
+
+const myCustomRamp = {
+  events: [
+    // A quick preliminary "click"
+    {
+      type: HapticEventType.TRANSIENT,
+      amplitude: 1.0,
+      sharpness: 1.0,
+      relativeTimeMs: 0,
+    },
+    // A slowly rising hum starting 50ms later
+    {
+      type: HapticEventType.CONTINUOUS,
+      amplitude: 0.8,
+      sharpness: 0.5,
+      durationMs: 400,
+      relativeTimeMs: 50,
+    },
+  ],
+};
+
+await HapticsComposer.playPattern({ pattern: myCustomRamp });
+```
+
+### 2. Playing Basic Primitives
+
+For quicker access to standard building blocks, use `playComposition()`.
+
+```typescript
+import {
+  HapticsComposer,
+  HapticPrimitive,
+} from '@caplugins/capacitor-haptics-composer';
+
+// Chain primitives together
+await HapticsComposer.playComposition({
+  primitives: [
+    HapticPrimitive.CLICK,
+    HapticPrimitive.SLOW_RISE,
+    HapticPrimitive.THUD,
+  ],
+});
+```
+
+### 3. Immediate Halt
+
+Cancel any currently playing continuous events. Critical for when a user interrupts a UI action mid-vibration.
+
+```typescript
+import { HapticsComposer } from '@caplugins/capacitor-haptics-composer';
+
+await HapticsComposer.stop();
+```
+
+## API
+
+- [`playPattern(...)`](#playpattern)
+- [`playComposition(...)`](#playcomposition)
+- [`stop()`](#stop)
+- [`isSupported()`](#issupported)
+- [`setConfig(...)`](#setconfig)
+
+---
