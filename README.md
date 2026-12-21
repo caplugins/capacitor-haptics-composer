@@ -11,6 +11,8 @@ An advanced haptics composer plugin for Capacitor, enabling intricate and custom
 
 ## Installation
 
+> **Not on npm yet.** This plugin is still in development, so the install command below won't work until the first release.
+
 ```bash
 npm install @caplugins/capacitor-haptics-composer
 npx cap sync
